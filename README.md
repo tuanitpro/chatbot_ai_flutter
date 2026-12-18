@@ -45,17 +45,15 @@ Thêm quyền Internet vào `android/app/src/main/AndroidManifest.xml`, bên ngo
 
 Giữ `android:hardwareAccelerated="true"` và `android:windowSoftInputMode="adjustResize"` trên activity để WebView và bàn phím hoạt động đúng.
 
-Project mẫu dùng AGP 9.1.0, Gradle 9.3.1 và Kotlin 2.4.0. Plugin Android `flutter_inappwebview_android` 1.1.3 có cấu hình ProGuard không tương thích AGP 9, nên project dùng bản local đã sửa hai dòng ProGuard.
+Project mẫu dùng AGP 9.1.1, Gradle 9.3.1 và Kotlin 2.4.10 để build với Flutter 3.50. Pub tự lấy plugin Android `flutter_inappwebview_android` từ pub.dev thông qua `flutter_inappwebview`.
 
-Nếu app của bạn cũng gặp lỗi `getDefaultProguardFile('proguard-android.txt')`, copy thư mục `third_party/flutter_inappwebview_android` vào app và thêm:
+Plugin Android 1.1.3 vẫn dùng `proguard-android.txt`. [android/gradle.properties](android/gradle.properties) bật cờ tương thích tạm thời cho AGP 9.
 
-```yaml
-dependency_overrides:
-  flutter_inappwebview_android:
-    path: third_party/flutter_inappwebview_android
+```properties
+android.r8.proguardAndroidTxt.disallowed=false
 ```
 
-Chi tiết tại [PATCH.md](third_party/flutter_inappwebview_android/PATCH.md). Không cần đổi bộ SDK/Gradle đang chạy tốt chỉ để copy các widget Flutter.
+Có thể bỏ cờ khi phiên bản plugin đang dùng chuyển sang `proguard-android-optimize.txt`.
 
 ### iOS
 
@@ -276,6 +274,6 @@ APK ở `build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk`.
 | Có khoảng trắng trong popup | Kích thước iframe và CSS khung trang; phân biệt với inset của Dialog Flutter |
 | Bàn phím che ô nhập | `adjustResize`, WebView và layout FE trên thiết bị thực |
 | `INSTALL_FAILED_INSUFFICIENT_STORAGE` | Dung lượng emulator; thử APK tách đúng ABI hoặc giải phóng bộ nhớ |
-| Lỗi ProGuard với AGP 9 | Áp dụng bản local plugin theo phần Android |
+| Lỗi ProGuard với AGP 9 | Kiểm tra cờ `android.r8.proguardAndroidTxt.disallowed` theo phần Android |
 
 Sau khi đổi domain, hằng số URL hoặc HTML host, nên hot restart rồi mở lại popup để tránh dùng các giá trị đã khởi tạo trước đó.

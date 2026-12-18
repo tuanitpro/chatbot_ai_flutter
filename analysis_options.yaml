@@ -11,8 +11,6 @@ include: package:flutter_lints/flutter.yaml
 
 analyzer:
   exclude:
-    # Vendored dependency; only its Android Gradle configuration is patched.
-    - third_party/**
     - build/**
     - android/**
     - ios/**

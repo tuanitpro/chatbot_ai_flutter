@@ -52,9 +52,6 @@ key.properties
 *.p12
 *.pfx
 
-# The vendored plugin is a dependency; keep the app's root pubspec.lock.
-/third_party/**/pubspec.lock
-
 # Symbolication related
 app.*.symbols
 
@@ -68,3 +65,4 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+artifacts/
